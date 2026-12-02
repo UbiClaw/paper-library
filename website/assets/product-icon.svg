@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <g id="book">
+      <path fill="currentColor" d="M0 76c0-8 4-13 11-16L137 0c6-3 11 0 11 6v3l25 21c3 2 4 5 4 10v160c0 7-3 12-9 15L42 278c-7 4-14 4-21 0l-10-6c-7-4-11-9-11-16Z"/>
+      <path fill="#e9dcc3" d="M148 9l22 19L43 94c-8 4-15 4-22 0l-9-5c-8-5-7-12 3-17Z"/>
+      <path fill="#fff3d8" d="M148 9l15 13L38 85c-6 3-12 3-17 0l-6-3c-5-3-4-7 0-10Z"/>
+      <path fill="#171512" opacity=".08" d="M0 76c0 5 4 9 11 13l10 6c4 2 8 3 12 3v183c-4 0-8-1-12-3l-10-6c-7-4-11-9-11-16Z"/>
+    </g>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="100" fill="#e9dfcc"/>
+  <g transform="translate(0 12)">
+    <use href="#book" x="102" y="64" color="#da6939"/>
+    <use href="#book" x="163" y="104" color="#5b7380"/>
+    <use href="#book" x="229" y="144" color="#245d38"/>
+    <path fill="#fff3d8" d="M331 198l22-11v44l-11-5-11 16Z"/>
+  </g>
+</svg>

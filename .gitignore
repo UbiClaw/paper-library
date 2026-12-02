@@ -1,0 +1,15 @@
+.DS_Store
+
+# Build output
+.build/
+dist/
+DerivedData/
+*.xcarchive
+xcuserdata/
+*.xcuserstate
+
+sparkle-private-key
+sparkle-private-key.*
+
+# Keep the pinned signing archive in the private distribution checkout.
+identity.p12.aesgcm

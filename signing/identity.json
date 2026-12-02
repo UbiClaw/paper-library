@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "bundle_identifier": "com.hoonably.PaperLibrary",
+  "certificate_sha256": "f29b727c22eb6abbb6583a6987e6f58a64807489b74cad87210e4fb0f995e359",
+  "certificate_sha1": "AEB8C7316A74953779E8434B716F337A41BDAEC6",
+  "name": "Paper Library Persistent Code Signing"
+}

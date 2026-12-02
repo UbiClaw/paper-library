@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["authors", "affiliation", "venue", "year", "track", "workshop", "presentation", "site", "problem", "approach", "novelty", "figure_anchor"],
+  "properties": {
+    "authors": { "type": "string" },
+    "affiliation": { "type": "string" },
+    "venue": { "type": "string" },
+    "year": { "type": "string" },
+    "track": { "type": "string" },
+    "workshop": { "type": "string" },
+    "presentation": { "type": "string", "enum": ["", "Preprint", "Poster", "Spotlight", "Oral", "Selected Oral"] },
+    "site": { "type": "string" },
+    "problem": { "type": "string" },
+    "approach": { "type": "string" },
+    "novelty": { "type": "string" },
+    "figure_anchor": { "type": "string" }
+  }
+}

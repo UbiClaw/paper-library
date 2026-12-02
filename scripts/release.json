@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "build": 1100006,
+  "repository": "UbiClaw/paper-library",
+  "app_name": "Paper Library",
+  "public_key_file": "PaperLibrary/UpdatePublicKey.txt",
+  "key_service": "io.github.hoonably.paper-library.sparkle-update-key",
+  "key_directory": "Paper Library Development",
+  "key_env": "SPARKLE_PRIVATE_KEY_FILE",
+  "update_archive": "Paper-Library-v{version}.dmg",
+  "installer": "Paper-Library-v{version}.dmg",
+  "bundle_identifier": "com.hoonably.PaperLibrary",
+  "source_repository": "UbiClaw/paper-library",
+  "site_directory": "website",
+  "feed_url": "https://ubiclaw.pages.dev/app/paper-library/updates/appcast.xml",
+  "download_url_prefix": "https://github.com/UbiClaw/paper-library/releases/download/v{version}/",
+  "release_notes_url": "https://github.com/UbiClaw/paper-library/releases/tag/v{version}",
+  "installer_url": "https://ubiclaw.pages.dev/app/paper-library/downloads/Paper-Library.dmg"
+}

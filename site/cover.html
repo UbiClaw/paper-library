@@ -1,0 +1,98 @@
+<section class="product-cover paper-cover" aria-labelledby="paper-title">
+  <div class="paper-opening container">
+    <h1 id="paper-title" data-en-text="Collect papers and read the key ideas">논문을 모아 두고, 핵심부터 읽으세요</h1>
+    <p class="paper-intro" data-en-text="Send a PDF from Finder and let Codex or Claude organize the authors, publication details, and summary. Find the paper again by title, author, or field.">Finder에서 PDF를 보내면 Codex 또는 Claude가 저자, 출판 정보와 요약을 정리해요. 필요한 논문을 제목, 저자, 분야로 다시 찾아 읽으세요.</p>
+    $actions
+    $platform
+  </div>
+  <section class="paper-demo container" aria-labelledby="paper-demo-title" data-paper-demo>
+    <header class="paper-demo-bar">
+      <span><img src="assets/product-icon.svg" width="22" height="22" alt="">Paper Library</span>
+      <h2 id="paper-demo-title" data-en-text="Interactive preview">앱 미리보기</h2>
+    </header>
+    <div class="paper-demo-body">
+      <nav class="paper-demo-sidebar" aria-labelledby="paper-collections-title" data-demo-controls hidden>
+        <h3 id="paper-collections-title" data-en-text="Collections">분야</h3>
+        <button type="button" data-demo-category="all" aria-pressed="true" aria-controls="paper-demo-list">
+          <span data-en-text="All papers">전체 논문</span><span aria-hidden="true">3</span>
+        </button>
+        <button type="button" data-demo-category="language" aria-pressed="false" aria-controls="paper-demo-list">
+          <span data-en-text="Language models">언어 모델</span><span aria-hidden="true">1</span>
+        </button>
+        <button type="button" data-demo-category="vision" aria-pressed="false" aria-controls="paper-demo-list">
+          <span data-en-text="Computer vision">컴퓨터 비전</span><span aria-hidden="true">1</span>
+        </button>
+        <button type="button" data-demo-category="generative" aria-pressed="false" aria-controls="paper-demo-list">
+          <span data-en-text="Generative models">생성 모델</span><span aria-hidden="true">1</span>
+        </button>
+      </nav>
+      <div class="paper-demo-list" data-demo-controls hidden>
+        <h3><span id="paper-demo-list-title" data-en-text="Papers">논문</span><span data-demo-count aria-hidden="true">3</span></h3>
+        <div id="paper-demo-list" role="tablist" aria-labelledby="paper-demo-list-title" aria-orientation="vertical">
+          <button type="button" role="tab" id="paper-tab-transformer" data-paper-category="language" aria-selected="true" aria-controls="paper-transformer">
+            <span>NeurIPS · 2017</span><strong lang="en">Attention Is All You Need</strong>
+          </button>
+          <button type="button" role="tab" id="paper-tab-resnet" data-paper-category="vision" aria-selected="false" aria-controls="paper-resnet" tabindex="-1">
+            <span>CVPR · 2016</span><strong lang="en">Deep Residual Learning for Image Recognition</strong>
+          </button>
+          <button type="button" role="tab" id="paper-tab-gan" data-paper-category="generative" aria-selected="false" aria-controls="paper-gan" tabindex="-1">
+            <span>NeurIPS · 2014</span><strong lang="en">Generative Adversarial Nets</strong>
+          </button>
+        </div>
+      </div>
+      <div class="paper-demo-reading">
+        <article id="paper-transformer" tabindex="0">
+          <p class="paper-demo-field" data-en-text="Language models">언어 모델</p>
+          <h3 lang="en">Attention Is All You Need</h3>
+          <p class="paper-demo-authors" data-en-text="Ashish Vaswani and 7 coauthors">Ashish Vaswani 외 7명</p>
+          <p class="paper-demo-affiliations">Google Brain · Google Research · University of Toronto</p>
+          <div class="paper-demo-links">
+            <span>NeurIPS · 2017</span>
+            <a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener noreferrer" data-en-aria-label="Open original PDF in a new tab" aria-label="새 탭에서 원문 PDF 열기"><span data-en-text="Open PDF">원문 PDF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          </div>
+          <section class="paper-demo-summary" aria-labelledby="transformer-summary">
+            <h4 id="transformer-summary" data-en-text="Summary">요약</h4>
+            <dl>
+              <div><dt data-en-text="Problem">문제</dt><dd data-en-text="Recurrent models process tokens in sequence, limiting how much training can run in parallel.">순환 모델은 토큰을 순서대로 처리해 학습을 병렬화하기 어렵습니다.</dd></div>
+              <div><dt data-en-text="Approach">접근</dt><dd data-en-text="The Transformer uses attention to connect tokens and positional encodings to represent their order.">Transformer는 attention으로 토큰 사이의 관계를 계산하고, positional encoding으로 순서를 나타냅니다.</dd></div>
+            </dl>
+          </section>
+        </article>
+        <article id="paper-resnet" tabindex="0" hidden>
+          <p class="paper-demo-field" data-en-text="Computer vision">컴퓨터 비전</p>
+          <h3 lang="en">Deep Residual Learning for Image Recognition</h3>
+          <p class="paper-demo-authors" data-en-text="Kaiming He and 3 coauthors">Kaiming He 외 3명</p>
+          <p class="paper-demo-affiliations">Microsoft Research</p>
+          <div class="paper-demo-links">
+            <span>CVPR · 2016</span>
+            <a href="https://arxiv.org/pdf/1512.03385" target="_blank" rel="noopener noreferrer" data-en-aria-label="Open original PDF in a new tab" aria-label="새 탭에서 원문 PDF 열기"><span data-en-text="Open PDF">원문 PDF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          </div>
+          <section class="paper-demo-summary" aria-labelledby="resnet-summary">
+            <h4 id="resnet-summary" data-en-text="Summary">요약</h4>
+            <dl>
+              <div><dt data-en-text="Problem">문제</dt><dd data-en-text="Adding layers to a plain image classifier can make it harder to optimize and increase training error.">일반적인 이미지 분류 모델은 층을 늘리면 최적화가 어려워지고 학습 오차가 커질 수 있습니다.</dd></div>
+              <div><dt data-en-text="Approach">접근</dt><dd data-en-text="Shortcut connections carry the input forward so each block only has to learn the residual to add to it.">Shortcut connection으로 입력을 뒤쪽 층에 전달해 각 블록이 입력에 더할 차이를 학습하게 합니다.</dd></div>
+            </dl>
+          </section>
+        </article>
+        <article id="paper-gan" tabindex="0" hidden>
+          <p class="paper-demo-field" data-en-text="Generative models">생성 모델</p>
+          <h3 lang="en">Generative Adversarial Nets</h3>
+          <p class="paper-demo-authors" data-en-text="Ian J. Goodfellow and 7 coauthors">Ian J. Goodfellow 외 7명</p>
+          <p class="paper-demo-affiliations">Université de Montréal</p>
+          <div class="paper-demo-links">
+            <span>NeurIPS · 2014</span>
+            <a href="https://arxiv.org/pdf/1406.2661" target="_blank" rel="noopener noreferrer" data-en-aria-label="Open original PDF in a new tab" aria-label="새 탭에서 원문 PDF 열기"><span data-en-text="Open PDF">원문 PDF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          </div>
+          <section class="paper-demo-summary" aria-labelledby="gan-summary">
+            <h4 id="gan-summary" data-en-text="Summary">요약</h4>
+            <dl>
+              <div><dt data-en-text="Problem">문제</dt><dd data-en-text="Training a generative model can require difficult probability calculations or repeated sampling.">생성 모델을 학습할 때 복잡한 확률 계산이나 반복적인 샘플링이 필요할 수 있습니다.</dd></div>
+              <div><dt data-en-text="Approach">접근</dt><dd data-en-text="Train a generator to make convincing samples while a discriminator learns to distinguish them from real data.">생성기는 실제처럼 보이는 샘플을 만들고, 판별기는 그 샘플을 실제 데이터와 구별하도록 함께 학습합니다.</dd></div>
+            </dl>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+</section>
