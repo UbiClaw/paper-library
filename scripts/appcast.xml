@@ -4,19 +4,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Paper Library</title>
         <item>
-            <title>1.0.0</title>
-            <pubDate>Thu, 03 Dec 2026 04:09:26 +0900</pubDate>
+            <title>1.0.1</title>
+            <pubDate>Sat, 05 Dec 2026 22:21:57 +0900</pubDate>
             <link>https://ubiclaw.pages.dev/app/paper-library/</link>
-            <sparkle:version>1100006</sparkle:version>
-            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:version>1100007</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description sparkle:format="markdown"><![CDATA[논문 PDF와 출판 정보, 요약을 함께 보관해요.
 ]]></description>
-            <enclosure url="https://github.com/UbiClaw/paper-library/releases/download/v1.0.0/Paper-Library-v1.0.0.dmg" length="2772265" type="application/octet-stream" sparkle:edSignature="6R3FyoEjXmd0VK4dm9xXegiPeuzAqOG/q5r7Yx1OKKxu2A2JJBNT/z3lQRreJ9UbaGOsIpQa22ZxlNqmHsk5BQ=="></enclosure>
+            <enclosure url="https://github.com/UbiClaw/paper-library/releases/download/v1.0.1/Paper-Library-v1.0.1.dmg" length="2772885" type="application/octet-stream" sparkle:edSignature="yRPSui/+MYmK/p6pRcFOyTLrM/QVpwQWf5rNwXiD5Lbyag4M6Mm64unYkYabjTdq1xtNWn0Fe0LeJmxXdWmdAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: adzMf/ryIP5ObQupPF8yAwOZnBruLYYgXyLEnhuOm2JAnSY7GNaqk/puWiolMft071S6aWtLNoM+8irqEeSoCw==
+edSignature: f9L2bfsicC3nfW7WCDqxUim/C7exVHoc78Y8j+q1SQQbSLonx6GsDG164rgZkAdxifzS0OHXQSUHxZmg/sJWDA==
 length: 1349
 -->

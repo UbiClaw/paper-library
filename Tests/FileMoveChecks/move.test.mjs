@@ -231,7 +231,7 @@ test("moves through the managed Papers link and blocks nested links outside it",
   }
 });
 
-test("summarization completes metadata and saves an optional arXiv figure without renaming PDFs", { skip: process.platform !== "darwin" }, () => {
+test("summarization completes metadata and saves an available arXiv figure without renaming PDFs", { skip: process.platform !== "darwin" }, () => {
   const { root, catalog, originalCatalog } = normalizationFixture([
     { title: "Catalog title", name: "original-name.pdf" },
     { title: "Missing PDF", name: "missing.pdf" },
@@ -270,10 +270,20 @@ test("summarization completes metadata and saves an optional arXiv figure withou
     fs.writeFileSync(codex, `#!${process.execPath}
 import fs from "node:fs";
 const input = fs.readFileSync(0, "utf8");
+const schema = JSON.parse(fs.readFileSync(process.argv[process.argv.indexOf("--output-schema") + 1], "utf8"));
+if (schema.properties.figure_anchor.enum) {
+  if (schema.properties.figure_anchor.enum.join(",") !== "F1,F2" ||
+      !input.includes('"image":1,"anchor":"F1"') || process.argv.includes("--search") ||
+      !process.argv.includes("--image")) process.exit(15);
+  console.log(JSON.stringify({ figure_anchor: process.env.PAPER_QA_RETRY_ANCHOR ?? "F1" }));
+  process.exit(0);
+}
 if (!input.includes("speculative decoding") || process.argv.at(-1) !== "-") process.exit(9);
 if (!input.includes(process.env.PAPER_QA_EXPECTED_PROMPT)) process.exit(11);
 if (!input.includes("PDF title page") || !input.includes('"title":"Catalog title"')) process.exit(12);
-if (process.argv.includes("--search") !== (process.env.PAPER_QA_NO_HTML !== "1" || !!process.env.PAPER_QA_PRESENTATION)) process.exit(13);
+const expectSearch = process.env.PAPER_QA_ANCHOR === undefined &&
+  (process.env.PAPER_QA_NO_HTML !== "1" || !!process.env.PAPER_QA_PRESENTATION);
+if (process.argv.includes("--search") !== expectSearch) process.exit(13);
 if (process.env.PAPER_QA_PRESENTATION && !input.includes("official final program confirms separate oral selection")) process.exit(14);
 const images = process.argv.flatMap((arg, index) => arg === "--image" ? [process.argv[index + 1]] : []);
 const noHTML = process.env.PAPER_QA_NO_HTML === "1";
@@ -282,7 +292,7 @@ if (noHTML ? images.length !== 0 : images.length !== 2 || !input.includes('"imag
 console.log(JSON.stringify({
   authors: "Author A; Author B", affiliation: process.env.PAPER_QA_MISSING_AFFILIATION ? "" : "Test University",
   venue: "arXiv", year: "2024", track: "", workshop: "", presentation: process.env.PAPER_QA_PRESENTATION || "Preprint", site: "",
-  problem: "A concrete problem", approach: "A specific approach", novelty: "New contribution", figure_anchor: noHTML ? "" : "F2",
+  problem: "A concrete problem", approach: "A specific approach", novelty: "New contribution", figure_anchor: noHTML ? "" : process.env.PAPER_QA_ANCHOR ?? "F2",
 }));
 `, { mode: 0o700 });
     const runner = path.join(root, "runner.mjs");
@@ -330,10 +340,20 @@ await import(${JSON.stringify(organizerURL)});
     );
     assert.notEqual(expected, catalogWithSite);
     assert.equal(fs.readFileSync(catalog, "utf8"), expected);
-    const choice = JSON.parse(fs.readFileSync(path.join(root, "Catalog", "arxiv-figures", "2406.11903v1.json"), "utf8"));
+    const selectionFile = path.join(root, "Catalog", "arxiv-figures", "2406.11903v1.json");
+    const choice = JSON.parse(fs.readFileSync(selectionFile, "utf8"));
     assert.equal(choice.anchor, "F2");
     assert.equal(choice.image, "https://arxiv.org/html/2406.11903v1/second.png");
     assert.equal(choice.source, "https://arxiv.org/html/2406.11903v1#F2");
+    for (const anchor of ["", "invalid anchor"]) {
+      fs.unlinkSync(selectionFile);
+      assert.equal(runCodex([target], { PAPER_QA_ANCHOR: anchor }).updatedCount, 1);
+      assert.equal(JSON.parse(fs.readFileSync(selectionFile, "utf8")).anchor, "F1");
+    }
+    const rejected = runCodex([target], { PAPER_QA_ANCHOR: "", PAPER_QA_RETRY_ANCHOR: "invalid anchor" });
+    assert.equal(rejected.updatedCount, 0);
+    assert.match(rejected.failures[0], /Codex did not select a valid key figure/);
+    assert.equal(JSON.parse(fs.readFileSync(selectionFile, "utf8")).anchor, "F1");
     assert.equal(fs.readdirSync(root).some((entry) => entry.startsWith("paper-arxiv-")), false);
     assert.equal(fs.readFileSync(name, "utf8"), pdf);
     fs.unlinkSync(overrides);
@@ -343,6 +363,7 @@ await import(${JSON.stringify(organizerURL)});
     assert.equal(restored.updatedCount, 1);
     assert.deepEqual(restored.failures, []);
     assert.equal(fs.readFileSync(catalog, "utf8"), expected);
+    assert.equal(JSON.parse(fs.readFileSync(selectionFile, "utf8")).anchor, "F1");
 
     const ordinaryOral = expected.replace('"arXiv",2024,"","","Preprint","Catalog title"',
                                          '"ICML",2024,"Main","","Oral","Catalog title"');
@@ -390,7 +411,12 @@ if (!args.includes("--json-schema")) {
     if (!text.text.includes("speculative decoding") || message.content.length !== 3 ||
         Buffer.from(image.source.data, "base64").toString() !== "original arXiv image 2") process.exit(24);
     response = {authors:"Other Author",affiliation:"Other University",venue:"arXiv",year:"2024",track:"",workshop:"",
-      presentation:"Preprint",site:"",problem:"Claude problem",approach:"Claude approach",novelty:"Claude novelty",figure_anchor:"F2"};
+      presentation:"Preprint",site:"",problem:"Claude problem",approach:"Claude approach",novelty:"Claude novelty",figure_anchor:""};
+    console.log(JSON.stringify({type:"assistant",message:{content:[]}}));
+  } else if (schema.properties.figure_anchor?.enum) {
+    const {message} = JSON.parse(input);
+    if (value("--tools") !== "" || schema.properties.figure_anchor.enum.join(",") !== "F1,F2" || message.content.length !== 3) process.exit(27);
+    response = {figure_anchor:"F2"};
     console.log(JSON.stringify({type:"assistant",message:{content:[]}}));
   } else if (schema.properties.updates) {
     if (!input.includes("QA editor prompt") || !input.includes("Catalog title") || value("--tools") !== "WebSearch,WebFetch") process.exit(25);
@@ -425,6 +451,7 @@ if (!args.includes("--json-schema")) {
     fs.writeFileSync(overrides, JSON.stringify({ editor: "QA editor prompt" }));
     const selectedPaper = JSON.stringify(["Papers/Systems/original-name.pdf"]);
     assert.equal(JSON.parse(runClaude("summarize", [], selectedPaper)).updatedCount, 1);
+    assert.equal(JSON.parse(fs.readFileSync(selectionFile, "utf8")).anchor, "F2");
     assert.match(fs.readFileSync(catalog, "utf8"), /Claude problem Approach: Claude approach/);
     assert.match(fs.readFileSync(catalog, "utf8"), /"Author A; Author B","Test University"/);
     assert.equal(JSON.parse(runClaude("instruct", [], "Correct the author")).updatedCount, 1);

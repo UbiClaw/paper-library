@@ -8,4 +8,4 @@ Write one or two concise sentences per field in {language}. In problem, explain 
 
 For Korean summaries, use natural Korean sentences with standard English technical terms where they are more familiar in the field, such as `perturbation`, `forward pass`, and `speculative decoding`. Keep everyday wording and familiar Korean terms in Korean. Use each technical term consistently, without repeating it in both languages.
 
-If arXiv figures are attached, look at the images themselves. Choose the most representative main figure for the paper’s core method, mechanism, or finding.
+When arXiv figures are attached, inspect the most relevant images and select exactly one for the paper’s core method or finding. Use its exact anchor. Leave the figure empty only when no image is attached.

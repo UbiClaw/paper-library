@@ -106,21 +106,30 @@ export async function arxivFigures(id) {
 }
 
 export function figureOptions(figures) {
-  return figures.slice(0, 32).map(({ anchor, caption, image }) => ({ anchor, caption, image }));
+  return rankFigures(figures).slice(0, 32).map(({ anchor, caption, image }) => ({ anchor, caption, image }));
+}
+
+function rankFigures(figures) {
+  const method = /\b(architecture|overview|framework|pipeline|workflow|schematic|proposed method|illustrated with)\b/i;
+  const results = /\b(main results|key results|overall performance|comparison with)\b/i;
+  const supporting = /\b(ablation|sensitivity|hyperparameters)\b/i;
+  const score = ({ anchor, caption }) => (method.test(caption) ? 6 : 0)
+    + (results.test(caption) ? 4 : 0) - (supporting.test(caption) ? 4 : 0)
+    - (/^A\d+\./i.test(anchor) ? 8 : 0);
+  return [...figures].sort((a, b) => score(b) - score(a));
+}
+
+function downloadFigure(figure) {
+  return download(figure.image, /^image[\/](png|jpeg|webp|gif)(\s*;|$)/i, 8 * 1024 * 1024);
 }
 
 export async function prepareFigureImages(figures, directory) {
-  const overview = /\b(architecture|overview|framework|pipeline|workflow|schematic)\b/i;
-  const mainResults = /\b(main results|key results|overall performance|comparison with)\b/i;
-  const supporting = /\b(ablation|sensitivity|appendix|hyperparameters)\b/i;
-  const score = ({ caption }) => (overview.test(caption) ? 3 : 0)
-    + (mainResults.test(caption) ? 2 : 0) - (supporting.test(caption) ? 4 : 0);
-  const shortlist = figures.length <= 8 ? figures : [...figures].sort((a, b) => score(b) - score(a)).slice(0, 8);
+  const shortlist = figures.length <= 8 ? figures : rankFigures(figures).slice(0, 32);
   const results = [];
   // Keep simultaneous arXiv requests low. The files are scoped to the current CLI call.
   for (let index = 0; index < shortlist.length; index += 3) {
     const batch = await Promise.all(shortlist.slice(index, index + 3).map(async (figure, offset) => {
-      const bytes = await download(figure.image, /^image[\/](png|jpeg|webp|gif)(\s*;|$)/i, 6 * 1024 * 1024);
+      const bytes = await downloadFigure(figure);
       if (!bytes?.length) return undefined;
       const extension = path.extname(new URL(figure.image).pathname);
       const file = path.join(directory, String(index + offset + 1) + extension);
@@ -128,24 +137,27 @@ export async function prepareFigureImages(figures, directory) {
       return { figure, file };
     }));
     results.push(...batch.filter(Boolean));
+    if (index + 3 >= 8 && results.length) break;
   }
-  return results;
+  return results.slice(0, 8);
+}
+
+function selectionPath(root, id) {
+  return id && matchID(id) === id ? path.join(root, "Catalog", "arxiv-figures", id.replace("/", "~") + ".json") : undefined;
 }
 
 export async function saveArxivFigure(root, id, candidate) {
-  if (!id || matchID(id) !== id) return;
-  const folder = path.join(root, "Catalog", "arxiv-figures");
-  const file = path.join(folder, id.replace("/", "~") + ".json");
-  if (!candidate) {
-    await fs.rm(file, { force: true });
-    return;
-  }
-  await fs.mkdir(folder, { recursive: true });
+  const file = selectionPath(root, id);
+  if (!file || !candidate || !belongsToPaper(new URL(candidate.image), id)) return false;
+  const source = new URL("/html/" + id, arxiv);
+  source.hash = candidate.anchor;
+  await fs.mkdir(path.dirname(file), { recursive: true });
   const temporary = file + "." + randomUUID();
   try {
-    await fs.writeFile(temporary, JSON.stringify(candidate) + "\n", { flag: "wx" });
+    await fs.writeFile(temporary, JSON.stringify({ ...candidate, source: source.href }) + "\n", { flag: "wx" });
     await fs.rename(temporary, file);
   } finally {
     await fs.rm(temporary, { force: true });
   }
+  return true;
 }

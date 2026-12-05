@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "build": 1100006,
+  "version": "1.0.1",
+  "build": 1100007,
   "repository": "UbiClaw/paper-library",
   "app_name": "Paper Library",
   "public_key_file": "PaperLibrary/UpdatePublicKey.txt",
